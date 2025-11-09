@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 85.) Ищу ссылки на index.html. Когда мой сайт находиться на сервере, то надо указывать только index.html. И для сервера напдпись 
+ index.html надо поменять на простой слеш(/). Тут меняю в 2 строчках:
+ <a class="navbar-brand" href="index.html(/)"><img src="source/files/logo.png" 
+<a class="nav-link" aria-current="page" href="index.html(/)">Home</a>
+И тоже самое повторяю в файле index.html-->
+<!-- 86.) И дальше перехожу на сайт https://github.com(гитхаб). GitHub — крупнейший веб-сервис для хостинга IT-проектов и их 
+ совместной разработки. Регистрируюсь (alen098098@mail.ru, пароль обычный с добавками #&). Этот хостинг позволяет на одном аккаунте бесплатно
+ добавить один свой сайт. И после регистрации ищу и нажимаю Create Repository. По сути репозиторий это хранилище одного сайта, или программы 
+ и т.п. Дальше указываю на странице гитхаба название своего проекта (HIT.github.io), в строчке Add Readmy ставлю галочку, и дальше нажимаю
+ Create repository
+ Перехожу на страницу с моим репозиторием и там нажимаю на Add file -> upload files, и все три строчки из папки upload загружаю в мой 
+ репозиторий. Далее жму кнопку Commit changes. И теперь, даже если я удалю с компа этот проект, то нажав в репозитории кнопку <> Code, смогу 
+ все восстановить. В строчкам с моими html, если их открыть, то можно изменять код и т.п. -->
+ <!-- 87.) Теперь мой сайт в открытом доступе и посмотреть его можно по адресу  -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- На сайте Bootstrap есть готовые шаблоны разный сайтов. Тут задействую шаблоны для интернет магазина:-
+      https://getbootstrap.com/docs/5.2/getting-started/download/  -> Docs -> Download -> на странице ищу: CDN via jsDelivr и под
+      ним копирую и вставляю перед тайтлом css-ссылку с этого сайта, а в самом низу, в боди вставляю JS-ссылку с этого сайта(важно 
+      для быстрейшей загрузки страницы, чтобы JS был последним в боди(сначала прогуружается html & css, а потом JS))
+      ->   -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link rel="stylesheet" href="source/styles/mycss.css">
+
+    <title>PrisingHIT</title>
+</head>
+
+<body>
+    <!-- шапка -->
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/"><img src="source/files/logo.png" alt="..."></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <!-- Убрал с шаблона, скопированного в будстрапе два класса(ссылки) Features и Disabled -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <!-- active - это стилевой класс который меняет цвет у текста -->
+                            <a class="nav-link" aria-current="page" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="prising.html">Pricing</a>
+                        </li>
+                        <!-- 58.) Добавляю еще одну навигационную ссылку на какую то страницу. -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="prising.html">Contacts</a>
+                        </li>
+                        <!-- 59.) Добавляю на верхнюю панель ссылки с изображениями соцсетей и меняю их размеры width -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="prising.html">
+                                <img style="width: 35px; margin-inline: 1em;" src="source/files/yt.png" alt="...">
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                        
+                            <a class="nav-link" href="prising.html">
+                                <img style="width: 25px; margin-inline: 1em;" src="source/files/tg.png" alt="...">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Основной контент на сайте -->
+    <!-- 11.) На сайте бутстрап в левой панели перехожу по Layout -> Containers
+      и там уже в центре ищу сетку с разными контейнерами(первую) и копирую в пос-
+      ледней строчке .container-fluid(прям эти слова и в section создаю div с этим
+      классом(.container-fluid)) -->
+    <!-- 37.) И теперь копирую все карты и правую панель (все что находиться в теге 
+       <section>) в index.html(страница HOME). -->
+    <section>
+        <!-- 12.) И теперь все нужные стили css подключатья автоматически к этому
+         классу(.container-fluid), т.к. они уже прописаны в шаблоне css BS -->
+        <!-- 13.) Теперь надо в сделать сетку. Перехожу на сайте бутстрап также ->
+                 Layout -> Grid и уже в центре нахожу сетку с тремя Column и копирую код на-
+                 читная от класса row(первую строку не копирую т.к. она как я понимаю уже есть
+                 (<div class="container-fluid"></div>)) -->
+        <!-- 14.) Опять в бутстрапе иду в Components -> Card и в центре копирую код
+                  который находится прямо над заголовком "Content types". И в классе col вмес-
+                  то текста Column вставляю этот код -->
+        <!--22.) Надо сделать отступы мэрджин и паддинг. В будстрапе уже есть готовые шаблоны-классы
+    с этими стилями. Т.е. пишу класс с такими префиксами.
+    m - margin: mt- верх, mb- вниз, mx- в стороны, my- вверх/вниз 
+    p - padding: pt- верх, pb- вниз, px- в стороны, py- верх/вниз.
+    Значения приставок "m-4 или PY-2" в классе: 0- удалить отступ, 1- 0.25rem, 2- 0.5rem, 3- 1rem, 4- 1.5rem, 5- 3rem.   -->
+        <!-- 23.) И тут в главном классе container-fluid добавляю приставку m-4(т.е. margin на 1.5rem со всех сторон). -->
+        <!-- 24.) Есть сайты на которых есть готовые css и html шаблоны, что бы улучшить стиль моего сайта. Например:
+      webcode.tools -->
+        <div class="container-fluid mt-4">
+            <div class="row">
+                <div class="col-lg-1">
+
+                </div>
+                <div class="col-lg-8 col-md-12">
+                    <!--21.) Дальше надо сделать долей на 8 в центре пространстов для карт товаров, а справа и слева
+    панели для различной информации. Делаю еще один класс row и в него вставляю еще 3 тега div - 
+    это будут 3 контейнера класс col-lg-1,8,3 (центр и две панели по бокам). -->
+                    <div class="row">
+                        <!-- 15.) В будстрапе стандартно сетка поделена на 12 колонок. По умолчанию -->
+                        <!-- 16.) И тут если я хочу добавить карты товаров и что бы они были все в своих колонках
+    то в этом примере в класс col дописываю lg-4 (lg значит, что это для больших экранов. И 
+    если добавляются карты товаров то они будут все по своим колонкам.) Т.е. на широких экранах
+    одна колонка будет занимать 4 доли из страндартных 12 долей. -->
+                        <!-- 17.) И так же делается для планшета или мобильника. Добавляется в класс col название 
+    md-6. И получается col-lg-4 col-md-6. Это значит что колонки делятся по 6 долей из 12 
+    стандартных долей. -->
+                        <!-- 18.) Что бы посмотреть что заначит каждый префикс (префикс это добавление в класс 
+    таких знаков как lg, md и т.д.), в бутстрапе в левой колонке Layout -> grid и там в уже
+    в центре ищу под заголовком Grid options таблицу в которой вверху префиксы xs, sm, md и 
+    т.д показывают сколько пикселей обозначает каждый префикс(xs < 576px, sm >&= 576px и т.д.) -->
+                        <!-- 26.) Дальше добовляю к 3 карточкам еще 5 и делаю между ними марджин-топ, чтобы появился пробел между картами. А 
+     в самом верху получается двойной марджин-топ, т.к. там в классе "<div class="container-fluid mt-4">" уже есть марджин-топ
+        (mt-4 = 1.5rem). -->
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <!--20.) Т.к. большие пробелы между картами то в классе card убираю style="width:18rem;"   -->
+                            <div class="card">
+                                <!--19.) Дальше в класс card-img-top вставляю картинки, а в alt вставляю название картини, если она
+    вдруг не прогрузиться. В класс card-title тоже пишу название картинки. В класс btn btn-primary
+    пишу купить. И получается более менее норм карта товара. В классе card-text можно написать свое 
+    описание товара. -->
+                                <!-- 34.) Делаю в первой карте (и в остальных) ссылки из изображения(тег а), из надписи "Laptops", и из текста карты. И в css
+     убираю подчеркивания .card a{text-decoration: none;} -->
+                                <a href="#"><img src="source/images/laptop.png" class="card-img-top" alt="laptop"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Laptops</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a Go href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/gaming pc.png" class="card-img-top"
+                                        alt="gaming pc"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Gaming PC</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/vr.png" class="card-img-top" alt="vr"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">VR</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/gpu.png" class="card-img-top" alt="vr"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">GPU</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/cpu.png" class="card-img-top" alt="vr"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">CPU</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/controller.png" class="card-img-top" alt="vr"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Controllers</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/acc.png" class="card-img-top" alt="vr"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">ACC</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content.
+                                        </a></p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 mt-4">
+                            <div class="card">
+                                <a href="#"><img src="source/images/other.png" class="card-img-top" alt="vr"></a>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Other</a></h5>
+                                    <p class="card-text"><a href="#">
+                                            Some quick example text to build on the card title and make up
+                                            the bulk
+                                            of the card's content
+                                        </a>.</p>
+                                    <a href="#" class="btn btn-primary">Go Shopping</a>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                    <!-- 64.) И в обоих классах div class="col-lg-12 col-md-12"> добавляю бутстраповский "text-center"
+                                             чтобы отцентровать текст и картинку. А к первому классу добавлю еще марджин-топ-4, что отступить
+                                             от верха -->
+                   <!-- 71.) Добавляю код с index.html который добавляет надпись о помощи и анимированное изображение телефона. -->
+                    <!--61.) Создаю надпись для пользователя, если он потерялся на сайте -->
+                    <div class="col-lg-12 col-md-12 text-center mt-4">
+                        <p>Can we help you?</p>
+                    </div>
+                    <!-- 63.) Добавляю картинку под текстом помощи.  -->
+                    <!-- 65.) Чтобы сделать изображение телефона анимированным иду на сайт web code tools -> слева вкладка Cameframe Animation
+                      и в центре страницы уже, чтобы сделать например это изображение постоянно качающимся(типа звонок), выбираю в таблице 
+                      Attention -> чуть ниже какой нибудь Wobble -> в строчке Iteration count убираю значение, чтобы анимация была бесконечной. -->
+                    <div class="col-lg-12 col-md-12 text-center mt-4">
+                        <!-- 66.) Чтобы в css обратиться к этому изображению дописываю в img класс "call-anim" и на сайте(который описан в 
+                                                 в пункте 65) копирую сначала маленькую строчку с кодом(справа от таблицы) animation: myAnim 2s ease 0s infinite normal
+                                                 forwards; и вставляю его в css -->
+                        <img class="call-anim" style="width: 40px;" src="source/files/phone.png" alt="...">
+                    </div>
+
+                </div>
+                <!--27.) Класс <div class="col-lg-3 col-md-12"> отвечает за правую сторону всего центра и где я делаю
+    боковую панель на 3(lg-3) доли на большом экране и на 12(lg-12) долей для средних экранов(планшетов).
+     -->
+                <div class="col-lg-3 col-md-12">
+                    <!--28.) Надо сделать класс row  -->
+                    <!-- Теперь надо сделать отступы слева и справа в правой панели. И т.к. я сделал класс row, то в нем делаю 
+  отступы паддинг слева и справа и для этого добавляю в класс row(который отвечает за правую панель) px-2(это 
+  значит отступы справа слева на 0.5rem) -->
+                    <div class="row px-2">
+                        <!--29.) Класс "<div class="col-lg-12"" отвечает за правую панель и бутстрап также делит этот контейнер на
+12 долей(это 12 долей от родительских 3 долей общего контейнера). И там добавлю к классу название "sidebar"
+Это свое название чтобы применять свой стиль в css -->
+                        <!-- 32.) Надо сделать между тестами в классе "<div class="col-lg-12 sidebar my-4"> сверхну и снизу отступы
+    и для этого в этот класс добавляю my-4(my-4 значит отступы сверху и снизу на 1.5rem)"  -->
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum repudiandae delectus,
+                                ducimus
+                                necessitatibus iure eligendi ipsam deleniti iusto voluptates, dolor laudantium debitis,
+                                adipisci aliquid
+                                officiis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum repudiandae delectus,
+                                ducimus
+                                iis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem i necessitatibus iure eligendi ipsam deleniti iusto voluptates, dolor laudantium
+                                debitis, adipisci aliquid
+                                officiis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum repudiandae delectus,
+                                ducimus
+                                pisci aliquid
+                                officiis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+     <!-- 57.) В prising.html -> footer добавляю бутстраповский класс mt-4, чтобы сделать 
+      отступ вверх от подвала (и это же делаю в index.html) -->
+    <footer class="mt-4">
+        <!--50.) Надо разибить экран на доли как в шапке и основном контенте. Делаю классы
+ <div class="container-fluid"> и class="row">-->
+        <div class="container-fluid">
+            <div class="row">
+                <!--51.) Низ страницы разбиваю на 3 вертикальные доли. Следовательно делаю три 
+контейнера. Создаю 3 контейнера по 4 доли class="col-lg-4" и добавляю туда же md-12, 
+чтобы они на мобильных устройствах заняли все 12 долей(встали в столбец) -->
+<!-- 52.) Делаю класс footer-text, чтобы помеменять цвет текста в css и возможно другие стили.
+ А т.к. в css применение классу footer-text свойства margin: auto auto не подходит, то прямо тут
+ дописываю бутстраповский класс text-center, который отцентровывает как надо. -->
+                <div class="col-lg-4 md-12 footer-text text-center">
+<p>All Rights Reserved 2022</p>
+                </div>
+                <div class="col-lg-4 md-12 footer-text text-center">
+<p>Contacts<br>Job <br>Our Team</p>
+                </div>
+                <!--54.) В этот контейнер вставляю изображения и ссылки для соцсетей. И добавляю 
+класс media-links, чтобы отцентровать их, ну и возможно другие стили добавить. -->
+                <div class="col-lg-4 md-12 media-links">
+                    <!-- 55.) И прямо в html меняю размер изображений с помощью width. И отделяю
+                     их друг от друга с помощью margin. -->
+                    <img style="width: 40px; margin-inline: 1em;" src="source/files/yt.png" alt="...">
+                    <img style="width: 40px; margin-inline: 1em;" src="source/files/tg.png" alt="...">
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Джава скрипт для видео -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 84.) Дальше надо перевести мой сайт в бесплатный хостинг. Для этого:
+ а.) Копирую, переименовываю всю папку -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- На сайте Bootstrap есть готовые шаблоны разный сайтов. Тут задействую шаблоны для интернет магазина:-
+      https://getbootstrap.com/docs/5.2/getting-started/download/  -> Docs -> Download -> на странице ищу: CDN via jsDelivr и под
+      ним копирую и вставляю перед тайтлом css-ссылку с этого сайта, а в самом низу, в боди вставляю JS-ссылку с этого сайта(важно 
+      для быстрейшей загрузки страницы, чтобы JS был последним в боди(сначала прогуружается html & css, а потом JS))
+      ->   -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <!--5.) Создаю свой css, чтобы менять стили которые мне не подходят из шаблона css будстрап:
+Создаю новый css- mycss.css и подключаю его. Под ссылкой css от будстрапа(над тайтлом)  
+<link rel="stylesheet" href="source/styles/mycss.css"> -->
+    <link rel="stylesheet" href="source/styles/mycss.css">
+    <!-- 73.) Надо заменить во вкладках текст (title) и базовую картинку(планета). Для этого перехожу на сайт favicon.io и 
+ перехожу там на вкладку generator. Там уже делаю иконку для вкладки (пишу HiT, меняю font-family, font-size и т.п.)
+ Далее скачиваю эту иконку. Потом в самом низу копирую код, чтобы подключить эту иконку 
+ <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">  Далее разорхивирую скачанную иконку и переношу эту папку в files.
+И далее добавляю во все строки source/files/favicon_io-->
+    <link rel="apple-touch-icon" sizes="180x180" href="source/files/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="source/files/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="source/files/favicon_io/favicon-16x16.png">
+    <link rel="manifest" href="source/files/favicon_io/site.webmanifest">
+    <!-- 75.) Подключаю bgvideo.css -->
+     <link rel="stylesheet" href="source/styles/bgvideo.css">
+    <title>HIT</title>
+</head>
+
+<body>
+    <!-- шапка -->
+    <header>
+        <!--1.) Здесь делаю навигационную панель: BS -> Docs -> слева в колонке ищу Components -> Navbar -> потом на странице ищу NAV
+             и копирую контент, там где больше тегов а(это первый список).-->
+        <!--4.) Как я понял класс "navbar navbar-expand-lg bg-light" это вроде 
+    шаблона который предоставляет будстрап и он уже записан в css. Если я хочу поменять цвет панели с белой на темную то в конце 
+    названия этого класса вместо light пишу dark и цвет панели меняется на темный(как я понимаю, это уже прописано в шаблоне css. Ни 
+    на какой другой цвет поменять нельзя. Только светлый фон и темный.)   -->
+        <nav class="navbar navbar-expand-lg bg-dark">
+            <div class="container-fluid">
+                <!--8.) Добавляю картинку вместо текста navbar. и копирую эту строку в prising.html  -->
+                <a class="navbar-brand" href="/"><img src="source/files/logo.png" alt="..."></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <!--2.) Убрал с шаблона, скопированного в будстрапе два класса(ссылки) Features и Disabled -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <!--3.) active - это стилевой класс который меняет цвет у текста 
+                     Вставляю вместо заглушки в href, там где HOME, index.html, а 
+                     там где Pricing, вместо заглушки всталяю prising.html
+                     (т.е. адрес другого html-файла). Копирую весь тег nav в prising.html
+                    и там вырезаю active c HOME и в ставлю его в Prising, чтобы полу-
+                    чилось: <a class="nav-link active" href="prising.html">Pricing</a>
+                    И получилось что на сайте переходя по ссылкам, то ссылки HOME и 
+                    Prising меняют цвет(становятся меньше-больше выделенными) -->
+                            <a class="nav-link active" aria-current="page" href="/">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="prising.html">Pricing</a>
+                        </li>
+                        <!-- 58.) Добавляю еще одну навигационную ссылку на какую то страницу. -->
+                        <!--60.) Копирую добавления в навигационную панель (Contacts, изображения ютуба и телеграмма)
+                        Весь новый код и дублирую его в prising.html (вставляю также, как и в индексе)-->
+                        <li class="nav-item">
+                            <a class="nav-link" href="prising.html">Contacts</a>
+                        </li>
+                        <!-- 59.) Добавляю на верхнюю панель ссылки с изображениями соцсетей и меняю их размеры width -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="prising.html">
+                                <img style="width: 35px; margin-inline: 1em;" src="source/files/yt.png" alt="...">
+                            </a>
+                        </li>
+                        <li class="nav-item">
+
+                            <a class="nav-link" href="prising.html">
+                                <img style="width: 25px; margin-inline: 1em;" src="source/files/tg.png" alt="...">
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    </header>
+    <!-- Основной контент на сайте -->
+<!-- 74.) Чтобы сделать видео к моему сайту, скачиваю его где-нибудь и добавляю в files. Потом в папке styles
+    создаю новый файл и называю его bgvideo.css и дальше пишу в нем как в mycss.css. И подключаю его вверху, как и остальные
+    css-папки (через link(75)). И с видео работаю в section.  -->
+    <section>
+<!--75.) Создаю тег video в него добавляю видео из files, потом добавлюю type="video/mp4, чтобы видео воспроизводилось 
+добавляю autoplay(запускаю видео) muted(выключить звук) loop(воспроизводить в цикле). И чтобы видео запустилось дальше 
+пишу в bgvideo.css  -->
+<div class="bgvideo">
+    <video src="source/files/14654899_1080_1920_30fps.mp4" type="video/mp4" autoplay muted loop></video>
+    <!-- 82.) И чтобы видео не было слишком ярким создаю еще один див -->
+     <div class="effect"></div>
+        <!-- 79.) Делаю текст для видео -->
+    <div class="video-text">
+        <h1>Future's here</h1>
+    </div>
+</div>
+        
+        <!-- 12.) И теперь все нужные стили css подключатья автоматически к этому
+         классу(.container-fluid), т.к. они уже прописаны в шаблоне css BS -->
+        <!-- 13.) Теперь надо в сделать сетку. Перехожу на сайте бутстрап также ->
+                 Layout -> Grid и уже в центре нахожу сетку с тремя Column и копирую код на-
+                 читная от класса row(первую строку не копирую т.к. она как я понимаю уже есть
+                 (<div class="container-fluid"></div>)) -->
+        <!-- 14.) Опять в бутстрапе иду в Components -> Card и в центре копирую код
+                  который находится прямо над заголовком "Content types". И в классе col вмес-
+                  то текста Column вставляю этот код -->
+        <!--22.) Надо сделать отступы мэрджин и паддинг. В будстрапе уже есть готовые шаблоны-классы
+    с этими стилями. Т.е. пишу класс с такими префиксами.
+    m - margin: mt- верх, mb- вниз, mx- в стороны, my- вверх/вниз 
+    p - padding: pt- верх, pb- вниз, px- в стороны, py- верх/вниз.
+    Значения приставок "m-4 или PY-2" в классе: 0- удалить отступ, 1- 0.25rem, 2- 0.5rem, 3- 1rem, 4- 1.5rem, 5- 3rem.   -->
+        <!-- 23.) И тут в главном классе container-fluid добавляю приставку m-4(т.е. margin на 1.5rem со всех сторон). -->
+        <!-- 24.) Есть сайты на которых есть готовые css и html шаблоны, что бы улучшить стиль моего сайта. Например:
+      webcode.tools -->
+        <div class="container-fluid mt-4">
+            <div class="row">
+                <div class="col-lg-1">
+
+                </div>
+                <div class="col-lg-8 col-md-12">
+                    <!--21.) Дальше надо сделать долей на 8 в центре пространстов для карт товаров, а справа и слева
+    панели для различной информации. Делаю еще один класс row и в него вставляю еще 3 тега div - 
+    это будут 3 контейнера класс col-lg-1,8,3 (центр и две панели по бокам). -->
+                    <!-- 37.) Надо сделать на странице HOME(index.html) левую панель, какой то видеоконтент, контакты и др.
+     Для этого удаляю класс row, который содержит все карты (этот класс находится под строкой 
+     <div class="col-lg-8 col-md-12"> ).И заново создаю класс row, но только без карт. И теперь почти чистая страница 
+    на 8 долей и правой панелью. -->
+                    <!-- 38.) Для видеоконтента захожу на сайт бутстрап -> Components -> Carousel и в центре под заголовком 
+     With Indicators копирую и вставляю в созданный мной класс row (который был с картами) весь этот скопированный код
+     с каруселью. -->
+                    <div class="row">
+                        <!-- Это карусель изображений в индексе (код бутстраповский) -->
+                        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="true">
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                                    class="active" aria-current="true" aria-label="Slide 1"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                                    aria-label="Slide 2"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                                    aria-label="Slide 3"></button>
+                                <!--48.) Копирую строку <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+ aria-label="Slide 3"></button> (это кнопка(черточки снизу изображения)). И делаю количесто кнопок столько же сколько 
+ и изображений(9 штук и тех и тех) -->
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3"
+                                    aria-label="Slide 4"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4"
+                                    aria-label="Slide 5"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5"
+                                    aria-label="Slide 6"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6"
+                                    aria-label="Slide 7"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="7"
+                                    aria-label="Slide 8"></button>
+                                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="8"
+                                    aria-label="Slide 9"></button>
+                            </div>
+                            <div class="carousel-inner">
+                                <!--38.a) <div class="carousel-item active"> где active значит что эта картинка будет первой в карусели. -->
+                                <div class="carousel-item active">
+                                    <!--39.) И в три картинки ниже закидываю изображения для карусели ( и потом я их удаляю, т.к. это просто для показа 
+ работы карусели). -->
+                                    <!-- 40.) Дальше надо сделать в HOME  изображения с текстом, вместо проверочных изображений. Для этого удаляю все три
+  строки <img src="" class="d-block w-100" alt="...">, предворительно скопировав класс "d-block w-100". И далее создаю 
+  тег div c этим классом "d-block w-100" и теперь эти изображения будут по ширине родительского контейнера w-100(как я
+  понимай wight: 100px). Теперь надо вставить в эти контейнеры <div class="d-block w-100"> изображения, где изображения 
+    слева, а текст справа. Для этого воспользуюсь бутстраповской сеткой. Пишу в контейнерах обязательно класс row и в 
+    нем уже делим карты пополам(изображения слева, текст справа). 
+    -->
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <!-- 41.)В контейнере row создаю еще один один класс "сol-lg-6 col-md-6" и в него уже вставляю img c изображением на
+ 6 долей.  -->
+                                            <div class="col-lg-6 col-md-6">
+                                                <!-- 44.) И что бы картинка уменьшилась (т.к. по умолчание она стремится занять все 8 долей, в img дописываю
+ встроенный в бутстрап класc w-100) -->
+                                                <img src="source/images/laptop.png" class="w-100" alt="...">
+                                            </div>
+                                            <!-- 42.) А сюда, именно под контейнер с классом <div class="col-lg-6 col-md-6"> записываю еще один контейнер для 
+    текста <div class="col-lg-6 col-md-6">.-->
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <!--43.) Делаю в этом контейнере тег p с текстом.  -->
+                                                <!-- 45.) Для добавления стилей в текст карточки, в класс <div class="col-lg-6 col-md-6"> (чтобы испльзовать css)
+    добавляю ему класс "slide-text и применяю этот класс в css" -->
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, asperiores quis vitae eius
+                                                    dolore repudiandae animi recusandae ipsa modi, esse amet.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/gaming pc.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/vr.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur res quis vitae eius dolore
+                                                    repudiandae animi recusandae ipsa modi, esse amet.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--47.) Дальше увеличиваю число изображений в карусели и надо увеличить количесто черточек на изображении  -->
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/controller.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/phone.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/other.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/gpu.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/cpu.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="d-block w-100">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-md-6">
+                                                <img src="source/images/acc.png" class="w-100" alt="...">
+                                            </div>
+                                            <div class="col-lg-6 col-md-6 slide-text">
+                                                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Velit
+                                                    laudantium quidem labore doloribus, .
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button"
+                                data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Previous</span>
+                            </button>
+                            <button class="carousel-control-next" type="button"
+                                data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Next</span>
+                            </button>
+                        </div>
+
+                        <!-- 70.) И весь этот код с кнопкой(которую в prising.html удалю), с текстом о помщи и изображением
+                        телефона копирую и вставляю в prising.html под картами товаров. -->
+                        <!-- 64.) И в обоих классах div class="col-lg-12 col-md-12"> добавляю бутстраповский "text-center"
+                         чтобы отцентровать текст и картинку. А к первому классу добавлю еще марджин-топ-4, что отступить
+                         от верха -->
+                        <!-- 69.) Делаю кнопку перед надписью о помощи. На сайте Бутстрап перехожу Components -> Buttons
+                          и в центе нахожу кнопку с надписью Primary(их там 2 выбираю которая прозрачная. И потом меняю ее название на See More). Копирую ее 
+                          html-код <button type="button" class="btn btn-outline-primary">Primary(See More)</button>
+                          и вставляю в index.html. И чтобы кнопка стала крупнее ищу в бутстрапе кнопку большего размера 
+                          (это в данном случае, но можно и другие стили применять.) и смотрю какой элемент кода можно 
+                          скопировать и вставить в код с моей кнопкой (в данном случае добавляю к коду btn-lg которое делает
+                          кнопку больше. Это бутстраповские шаблоны.) И добавляю еще my-4 чтобы сделать отступы больше.-->
+                        <div class="col-lg-12 col-md-12 text-center mt-4">
+                            <button type="button" class="btn btn-outline-primary btn-lg my-4">See More</button>
+                        </div>
+                        <!--61.) Создаю надпись для пользователя, если он потерялся на сайте -->
+                        <div class="col-lg-12 col-md-12 text-center mt-4">
+                            <p>Can we help you?</p>
+                        </div>
+                        <!-- 63.) Добавляю картинку под текстом помощи.  -->
+                        <!-- 65.) Чтобы сделать изображение телефона анимированным иду на сайт web code tools -> слева вкладка Cameframe Animation
+  и в центре страницы уже, чтобы сделать например это изображение постоянно качающимся(типа звонок), выбираю в таблице 
+  Attention -> чуть ниже какой нибудь Wobble -> в строчке Iteration count убираю значение, чтобы анимация была бесконечной. -->
+                        <div class="col-lg-12 col-md-12 text-center mt-4">
+                            <!-- 66.) Чтобы в css обратиться к этому изображению дописываю в img класс "call-anim" и на сайте(который описан в 
+                             в пункте 65) копирую сначала маленькую строчку с кодом(справа от таблицы) animation: myAnim 2s ease 0s infinite normal
+                             forwards; и вставляю его в css -->
+                            <img class="call-anim" style="width: 40px;" src="source/files/phone.png" alt="...">
+                        </div>
+                    </div>
+                </div>
+                <!--27.) Класс <div class="col-lg-3 col-md-12"> отвечает за правую сторону всего центра и где я делаю
+    боковую панель на 3(lg-3) доли на большом экране и на 12(lg-12) долей для средних экранов(планшетов).
+     -->
+                <div class="col-lg-3 col-md-12">
+                    <!--28.) Надо сделать класс row  -->
+                    <!-- Теперь надо сделать отступы слева и справа в правой панели. И т.к. я сделал класс row, то в нем делаю 
+  отступы паддинг слева и справа и для этого добавляю в класс row(который отвечает за правую панель) px-2(это 
+  значит отступы справа слева на 0.5rem) -->
+                    <div class="row px-2">
+                        <!--29.) Класс "<div class="col-lg-12"" отвечает за правую панель и бутстрап также делит этот контейнер на
+12 долей(это 12 долей от родительских 3 долей общего контейнера). И там добавлю к классу название "sidebar"
+Это свое название чтобы применять свой стиль в css -->
+                        <!-- 32.) Надо сделать между тестами в классе "<div class="col-lg-12 sidebar my-4"> сверхну и снизу отступы
+    и для этого в этот класс добавляю my-4(my-4 значит отступы сверху и снизу на 1.5rem)"  -->
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum repudiandae delectus,
+                                ducimus
+                                necessitatibus iure eligendi ipsam deleniti iusto voluptates, dolor laudantium debitis,
+                                adipisci aliquid
+                                officiis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum repudiandae delectus,
+                                ducimus
+                                iis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem i necessitatibus iure eligendi ipsam deleniti iusto voluptates, dolor laudantium
+                                debitis, adipisci aliquid
+                                officiis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                        <div class="col-lg-12 sidebar my-4">
+                            <!--30.) Делаю тег "p" для правой панели и делаю там текст и ссылку.  -->
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum repudiandae delectus,
+                                ducimus
+                                pisci aliquid
+                                officiis deserunt?<a href="#">Learn More>>>></a></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </section>
+    <!-- Подвал -->
+    <footer class="mt-4">
+        <!--50.) Надо разибить экран на доли как в шапке и основном контенте. Делаю классы
+     <div class="container-fluid"> и class="row">-->
+        <div class="container-fluid">
+            <div class="row">
+                <!--51.) Низ страницы разбиваю на 3 вертикальные доли. Следовательно делаю три 
+    контейнера. Создаю 3 контейнера по 4 доли class="col-lg-4" и добавляю туда же md-12, 
+    чтобы они на мобильных устройствах заняли все 12 долей(встали в столбец) -->
+                <!-- 52.) Делаю класс footer-text, чтобы помеменять цвет текста в css и возможно другие стили.
+     А т.к. в css применение классу footer-text свойства margin: auto auto не подходит, то прямо тут
+     дописываю бутстраповский класс text-center, который отцентровывает как надо. -->
+                <div class="col-lg-4 md-12 footer-text text-center">
+                    <p>All Rights Reserved 2022</p>
+                </div>
+                <div class="col-lg-4 md-12 footer-text text-center">
+                    <p>Contacts<br>Job <br>Our Team</p>
+                </div>
+                <!--54.) В этот контейнер вставляю изображения и ссылки для соцсетей. И добавляю 
+    класс media-links, чтобы отцентровать их, ну и возможно другие стили добавить. -->
+                <div class="col-lg-4 md-12 media-links">
+                    <!-- 55.) И прямо в html меняю размер изображений с помощью width. И отделяю
+                         их друг от друга с помощью margin. -->
+                    <img style="width: 40px; margin-inline: 1em;" src="source/files/yt.png" alt="...">
+                    <img style="width: 40px; margin-inline: 1em;" src="source/files/tg.png" alt="...">
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Джава скрипт и css для видео -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
+
+
+
+<!-- Весь этот контент копирую и переношу в prising.html -->
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <title>Document</title>
+    </head>
+    
+    <body>
+      
+        <header>
+        </header>
+  
+        <section>
+        </section>
+     
+        <footer>
+    </footer>
+    
+    
+    
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+            crossorigin="anonymous"></script>
+    </body>
+    
+    </html> -->

@@ -1,0 +1,59 @@
+/* 77.) Те же строчки надо сделать
+и в контейнере .bgvideo и добавляю
+дисплей:флекс*/
+.bgvideo{
+    width: 100%;
+    height: 70vh;
+    position: relative;
+    display: flex;
+    /* 81.) Отцентровываю текст */
+    justify-content: center;
+    align-items: center;
+}
+/* 78.) Растягиваю видео по размеру
+браузера. Хз как это работает. В 
+нижней записи добавляю position: absolut
+ top: 0;
+ left: 0;
+ object-fit: cover; и cover делает, что
+ если мое видео переполняет контейнер, то
+ края обрезаются и это видео будет
+ центровано по записи выше .bgvideo, по
+ position: relative*/
+/* 76.) Задаю размеры видео 
+Обращаюсь и к классу и тегу*/
+.bgvideo video{
+   width: 100%;
+    height: 70vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    z-index: 1;
+}
+/* 83.) Копирую весь код с
+.bgvideo video и вставляю его 
+в .effect. Меняю значение z-index
+добавляю background-color черного цвета
+с прозрачностью. И фон видео стал
+затемненным.   */
+.effect {
+    width: 100%;
+    height: 70vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+    z-index: 2;
+    background-color: #0909094f;
+}
+
+/* 80.) Делаю цвет текста и т.к. он
+прячется под видео дописываю 
+display: flex; в bgvideo, а в 2 других
+(.bgvideo video & video-text
+дописываю z-index*/
+.video-text{
+    color: aquamarine;
+    z-index: 2;
+}
